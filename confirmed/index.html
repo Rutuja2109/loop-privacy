@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LOOP — You're all set</title>
+<style>
+  body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:720px;margin:0 auto;padding:24px 18px 60px;line-height:1.6;color:#2f211d;background:#fff8f1}
+  .wrap{max-width:460px;margin:12vh auto 0;text-align:center}
+  .mark{width:92px;height:92px;margin:0 auto 22px;display:block}
+  h1{font-size:1.6rem;margin:0 0 .3em}
+  p{margin:.6em 0}
+  .mute{color:#5e4a43;font-size:.95rem}
+  .small{color:#5e4a43;font-size:.85rem;margin-top:2.4em}
+  a{color:#a2566d}
+  .hide{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- the LOOP mark: two interlocking rings -->
+  <svg class="mark" viewBox="0 0 1024 1024" role="img" aria-label="LOOP">
+    <rect width="1024" height="1024" rx="228" fill="#FBDDE7"/>
+    <circle cx="638" cy="512" r="204" fill="none" stroke="#7A736B" stroke-width="104"/>
+    <circle cx="638" cy="512" r="204" fill="none" stroke="#FFFEF4" stroke-width="86"/>
+    <circle cx="386" cy="512" r="204" fill="none" stroke="#7A736B" stroke-width="104"/>
+    <circle cx="386" cy="512" r="204" fill="none" stroke="#6B1A33" stroke-width="86"/>
+  </svg>
+
+  <div id="ok">
+    <h1>You're all set</h1>
+    <p class="mute">Your email is confirmed. Open LOOP on your phone and sign in — your person is waiting.</p>
+  </div>
+
+  <div id="bad" class="hide">
+    <h1>That link didn't work</h1>
+    <p class="mute" id="why">The link may have expired, or it may already have been used.</p>
+    <p class="mute">Open LOOP on your phone and ask for a new one.</p>
+  </div>
+
+  <p class="small">
+    You can close this page.<br>
+    <a href="../">Privacy policy</a> · <a href="mailto:rutujaainfo@gmail.com">rutujaainfo@gmail.com</a>
+  </p>
+
+</div>
+
+<script>
+  // Supabase puts auth errors in the URL fragment (sometimes the query string).
+  // Default to the success wording; only switch if the link actually carried an error.
+  try {
+    var raw = (location.hash || '').replace(/^#/, '') || (location.search || '').replace(/^\?/, '');
+    var q = new URLSearchParams(raw);
+    var err = q.get('error_description') || q.get('error');
+    if (err) {
+      document.getElementById('ok').className = 'hide';
+      document.getElementById('bad').className = '';
+      document.getElementById('why').textContent = decodeURIComponent(err.replace(/\+/g, ' '));
+    }
+  } catch (e) {}
+</script>
+
+</body>
+</html>
