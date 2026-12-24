@@ -60,9 +60,14 @@
   g.onload = function () { document.getElementById('card').classList.add('in') };
   g.onerror = function () { document.getElementById('ok').style.display = 'none'; document.getElementById('bad').style.display = 'block' };
   g.src = 'https://nfxsnaqffmmpgzzqwyvv.supabase.co/storage/v1/object/public/gifts/' + img + '.jpg';
-  var what = WORD[type] || 'something';
-  document.getElementById('title').textContent = (who ? who : 'Someone') + ' made you ' + what + ' ♡';
-  document.title = (who ? who : 'Someone') + ' made you ' + what + ' ♡ — LOOP';
+  var what = WORD[type] || 'something', name = who ? who : 'Someone';
+  var head = name + ' made you ' + what + ' ♡', btn = 'Reply on LOOP ♡', how = 'Get LOOP free, and your reply lands right on their home screen.';
+  if (type === 'box') { head = name + ' sent you a surprise box 🎁'; btn = 'Unwrap it on LOOP 🎁'; how = 'Get LOOP free and join with your code — everything inside is waiting for you.' }
+  if (type === 'ask') { head = name + ' asked you to doodle ✏️'; btn = 'Draw yours on LOOP ✏️'; how = 'Get LOOP free — your doodle lands right on their home screen.' }
+  document.getElementById('title').textContent = head;
+  document.getElementById('reply').textContent = btn;
+  document.getElementById('how').textContent = how;
+  document.title = head + ' — LOOP';
   if (/^[A-Z0-9-]{4,16}$/.test(code)) {
     document.getElementById('reply').href = 'https://play.google.com/store/apps/details?id=com.loopworld.app&referrer=' + encodeURIComponent('code=' + code);
     var c = document.getElementById('code'); c.hidden = false; c.textContent = 'Your code: ' + code;
